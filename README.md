@@ -10,7 +10,19 @@ A free, open study kit for anyone preparing to write the **IAPP AIGP (Artificial
 
 Aligned to the **AIGP Body of Knowledge and Exam Blueprint v2.1**, effective 2 February 2026. If you are reading notes written for v1.0 (seven domains) or v2.0.1, check them against v2.1 first.
 
-> **A personal note:** I put this together from my own research and study notes while preparing for (and passing) the AIGP in November 2026. It's what helped me, not official IAPP guidance. Always check the Body of Knowledge and primary sources, and expect things to change, as IAPP periodically updates its Body of Knowledge. *Funke*
+> **A personal note**
+>
+> While preparing for my AIGP exam, I used Claude as a study companion to explore concepts, challenge my understanding and connect what I was learning to my background in cybersecurity, governance, risk and compliance.
+>
+> After passing the exam in November 2026, I decided to bring together my research, study notes and preparation approach to help others on their AIGP journey.
+>
+> My hope is that this resource makes your preparation easier and helps you build knowledge beyond the exam.
+>
+> This is based on my personal experience, not official IAPP guidance. Always refer to the official Body of Knowledge and primary sources.
+>
+> Happy studying!
+>
+> *Funke Omolere*
 
 > **Planning for 2027?** IAPP announces Body of Knowledge and exam changes at least 90 days ahead. Read [bok-versions.md](bok-versions.md) for which version applies, what usually carries over, and how to gap-check a new BoK. This repo checks the IAPP BoK every week and will be updated when it changes.
 
