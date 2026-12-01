@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIGP Cheat Sheets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study aid, compact and exact
+   IDEA four printed A4 revision cards, one per metro line
+   PICTURE each card's coloured line header with its stations (competencies) and question range
+   COLOUR white paper, black ink, domain line colours red/blue/amber/green; night #0e1116
+   TYPE Figtree 800 + Figtree
+   LAYOUT cards stacked on screen at A4 proportion; two columns inside; prints one card per page */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0b0d11);--paper:light-dark(#ffffff,#151a21);--ink:light-dark(#111418,#eef1f4);--soft:light-dark(#55606e,#a3acb9);--rule:light-dark(#dfe3e8,#2a313b);--tint:light-dark(#f5f6f8,#1b212a);--d1:#e6261f;--d2:#0a5cff;--d3:#ffb400;--d4:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.top{max-width:860px;margin:0 auto;padding:28px 16px 8px}
+.top h1{font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.top p{margin:0 0 8px;color:var(--soft);font-size:16px;max-width:64ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--paper);border:2px solid var(--rule);text-decoration:none;font-weight:600;font-size:15px}
+.jump i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.sheet{max-width:860px;margin:18px auto;background:var(--paper);border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 30px -18px rgba(0,0,0,.4);overflow:hidden}
+.head{background:var(--c);color:#fff;padding:18px 22px 16px}
+.head.dark{color:#111}
+.head h2{margin:0;font-size:clamp(24px,3.4vw,30px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.head .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px;font-weight:600;font-size:14px}
+.stations{display:flex;gap:0;margin:14px 0 2px;position:relative}
+.stations::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:6px;background:currentColor;opacity:.55;border-radius:3px}
+.st{flex:1;position:relative;padding-top:24px;font-size:13px;font-weight:600;line-height:1.25;padding-right:8px}
+.st::before{content:"";position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--c);border:5px solid currentColor;box-sizing:border-box}
+.body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;padding:18px 22px 22px}
+.box h3{font-size:15px;margin:0 0 6px;font-weight:800;border-bottom:3px solid var(--c);padding-bottom:3px}
+.box ul{margin:0;padding-left:17px}
+.box li{margin-bottom:3px}
+.box b{font-weight:800}
+.full{grid-column:1/-1}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-weight:800;border-bottom:2px solid var(--ink);padding:4px 8px 4px 0}
+td{border-bottom:1px solid var(--rule);padding:4px 8px 4px 0;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.tbl{overflow-x:auto}
+.traps{background:var(--tint);border-radius:6px;padding:10px 12px}
+.traps h3{border:0;padding:0}
+.stk{display:flex;flex-wrap:wrap;gap:8px}
+.stk span{background:light-dark(#fff3b0,#3a3412);padding:5px 9px;border-radius:3px;font-size:13px}
+.stk b{font-weight:800}
+.cardfoot{padding:8px 22px 14px;font-size:12px;color:var(--soft);border-top:1px solid var(--rule)}
+.foot{max-width:860px;margin:0 auto;padding:6px 16px 36px;color:var(--soft);font-size:13px}
+.foot p{margin:0 0 6px}
+@media(max-width:640px){.body{grid-template-columns:minmax(0,1fr)}.stations{flex-direction:column;gap:8px}.stations::before{left:8px;right:auto;top:8px;bottom:8px;width:6px;height:auto}.st{padding:0 0 0 32px;min-height:22px;display:flex;align-items:center}td:first-child{white-space:normal}}
+@media print{
+  @page{size:A4;margin:8mm}
+  :root{color-scheme:light}
+  body{background:#fff;font-size:11.5px}
+  .top,.foot,.jump{display:none}
+  .sheet{box-shadow:none;margin:0;max-width:none;border-radius:0;break-after:page}
+  .head,.st::before,.stk span,.traps{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .body{gap:8px 16px;padding:10px 4px}
+  .head{padding:12px 16px 10px}
+  .stations{margin-top:10px}
+  .cardfoot{padding:4px 4px 0;font-size:10px}
+  .box h3{margin-bottom:4px}
+  .box li{margin-bottom:1px}
+  td,th{padding:2px 6px 2px 0}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>AIGP cheat sheets</h1>
+  <p><b>Four domains. Four revision cards. One focused final review.</b> Created to support your final week of preparation for the International Association of Privacy Professionals (IAPP) Artificial Intelligence Governance Professional (AIGP) exam. Aligned with Body of Knowledge v2.1, effective 2 February 2026. Last reviewed 1 December 2026.</p>
+  <p><b>A personal note:</b> after passing my AIGP exam in November 2026, I put these cards together from my own research, study notes and preparation. Use them alongside the full Body of Knowledge, official study materials and primary sources, not instead of them. Exam reminders and memory aids reflect my personal study approach; they are not official IAPP rules for answering questions. Independent study material, not affiliated with or endorsed by the IAPP.</p>
+  <p><b>Exam day:</b> 100 questions in 165 minutes, in two equal halves with an optional 15-minute break. Review flagged questions before submitting each half; once the first half is submitted, you cannot return to it.</p>
+  <p>Print each card on A4 from your browser.</p>
+  <div class="jump" id="jump"></div>
+</div>
+<main id="sheets"></main>
+<div class="foot">
+  <p><b>Primary sources:</b> <a href="https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blt0d33152fd20bc134/AIGP_Cert%20BOK.pdf">AIGP Body of Knowledge v2.1</a> · <a href="https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blteb8b5d531fd78971/IAPP-Certification_Handbook.pdf">IAPP Candidate Handbook</a> · <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">EU AI Act on EUR-Lex</a> · <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">GDPR</a> · <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a> · <a href="https://oecd.ai/en/ai-principles">OECD AI Principles</a> · <a href="https://www.iso.org">ISO</a></p>
+  <p>Full study map: <a href="index.html">AIGP Reading Map</a>.</p><p>© 2026 Funke Omolere. Original educational content licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Free for personal learning, noncommercial sharing and adaptation with appropriate attribution. Commercial use requires permission. Independent educational resource. Not affiliated with or endorsed by IAPP.</p><p>Contains no real examination questions. Not legal advice.</p>
+</div>
+<script>
+{
+const S=[
+{id:'d1',k:'I',name:'Foundations of AI governance',q:'16 to 20 questions',c:'var(--d1)',dark:false,
+ st:['I.A What AI is and why govern it (4 to 6)','I.B Organisational expectations (5 to 7)','I.C Policies across the lifecycle (6 to 8)'],
+ boxes:[
+  ['Why AI needs its own governance',['Traditional IT governance must be <b>extended</b> for AI-specific risks','<b>Complexity</b> and <b>opacity</b>: hard to see how outputs are reached','<b>Autonomy</b>, <b>speed and scale</b>: errors spread fast','<b>Data dependency</b>: data quality influences performance, reliability and fairness','Many systems give <b>probabilistic</b> outputs; others behave deterministically','<b>Potential for harm or misuse</b>']],
+  ['Common responsible AI principles',['Fairness','Safety and reliability','Privacy and security','Transparency and explainability','Accountability','Human-centricity','The BoK gives these as examples, not an exhaustive list']],
+  ['Harms by level',['<b>Individual</b>: discrimination, privacy loss, wrong decisions','<b>Group</b>: bias against a protected class','<b>Organisation</b>: legal, reputational, financial','<b>Society</b>: misinformation, loss of trust, environment']],
+  ['Make governance fit',['Establish an <b>AI inventory</b> to support visibility, risk assessment and oversight','Reflect organisational context, risk appetite and legal obligations','Cross-functional: legal, privacy, security, data, product, HR','Training and awareness; ethics by design','Lifecycle policies: acceptable use, third-party risk, procurement, accountability, documentation, incident management']]
+ ],
+ tables:[{t:'Four common AI governance roles',h:['Role','What they do'],r:[['Developer','Builds the model or system'],['Provider (EU AI Act)','Develops or commissions an AI system or model and places it on the market, or puts it into service, under its own name or trademark'],['Deployer','Uses an AI system under its own authority'],['User','Interacts with an AI system or uses its outputs'],['Note','One organisation can hold several roles. Rebranding a bought tool can make you a provider']]}],
+ traps:['"First step" answers usually involve understanding context and assessing risk before acting','Select a proportionate response that meets legal requirements and addresses the risk','Know the AI types: ML, deep learning, generative, agentic; classic vs generative'],
+ stk:[['FS-PT-AH','principle groupings'],['D-P-D-U','builds, supplies, operates, interacts'],['Context, risk, proportion','first-step questions']]
+},
+{id:'d2',k:'II',name:'Laws, standards and frameworks',q:'19 to 23 questions',c:'var(--d2)',dark:false,
+ st:['II.A Privacy law (4 to 6)','II.B Other laws (4 to 6)','II.C AI laws (6 to 8)','II.D Standards (3 to 5)'],
+ boxes:[
+  ['Privacy law applied to AI',['Lawful basis and <b>purpose limitation</b> before reusing data for training','Minimisation and privacy by design; <b>DPIA</b> for high-risk processing','<b>EU GDPR Art. 22</b>: solely automated decisions with legal or similarly significant effects, subject to exceptions and safeguards (UK GDPR is separate)','<b>Special category data</b> (e.g. biometrics to uniquely identify someone): Art. 9 condition plus Art. 6 lawful basis']],
+  ['Other existing laws',['<b>IP</b>: limits on training data use','<b>Non-discrimination</b>: employment, credit, housing, insurance','<b>Consumer protection</b>: unfair and deceptive practices','<b>Product liability</b>: defective products, including relevant software and AI']],
+  ['EU AI Act classifications',['<b>Prohibited</b>: certain social scoring; harmful manipulative or deceptive techniques; untargeted facial image scraping for recognition databases; more','<b>High risk</b>: meets Art. 6 criteria (Annex I products; Annex III uses e.g. hiring, credit)','<b>Transparency</b>: Art. 50 systems and generated content','<b>Minimal</b>: no extra AI Act duties; other laws apply']],
+  ['Standards and frameworks',['<b>NIST AI RMF 1.0</b>: Govern runs across Map (context), Measure (assess), Manage (act)','<b>OECD</b>: benefit people, respect people, make AI understandable, make AI dependable, take responsibility','<b>ISO/IEC</b> 22989 terms; 42001 management system; 42005 impact assessment']]
+ ],
+ tables:[
+  {t:'EU AI Act key dates (selected)',h:['Date','What applies'],r:[['2 Feb 2025','Prohibited practices; AI literacy (Art. 4 revised 2026)'],['2 Aug 2025','GPAI model obligations (transitional provisions)'],['2 Aug 2026','Most remaining provisions, incl. Art. 50, with exceptions'],['2 Dec 2026','New Art. 5 bans (non-consensual intimate material, CSAM); Art. 50(2) marking grace period ends'],['2 Dec 2027','High-risk under Art. 6(2) and Annex III (Reg. (EU) 2026/1744)'],['2 Aug 2028','High-risk under Art. 6(1) and Annex I']]},
+  {t:'Roles and enforcement',h:['Topic','Remember'],r:[['Providers (high-risk)','Risk management, technical docs, QMS, conformity assessment'],['Deployers (high-risk, if applicable)','Use as instructed, human oversight, monitoring, logs, inform people; FRIA where required'],['Importers / distributors','Verify conformity and documentation before placing or making available'],['GPAI model providers','Technical docs, downstream info, copyright policy, training data summary'],['AI literacy · enforcement','Providers and deployers take literacy measures (no set level); penalties']]}
+ ],
+ traps:['Provider and deployer duties differ','BoK v2.1 predates the 2026 amendments: know both'],
+ stk:[['P-H-L-M','risk shorthand'],['GMMM','NIST functions'],['22 / 42 / 05','ISO trio']]
+},
+{id:'d3',k:'III',name:'Governing AI development',q:'21 to 25 questions',c:'var(--d3)',dark:true,
+ st:['III.A Design and build (6 to 8)','III.B Training and testing data (6 to 8)','III.C Release, monitoring, maintenance (8 to 10)'],
+ boxes:[
+  ['Design and build',['Define the business context and use case','Conduct <b>impact assessments</b> during design; review them when material changes or new risks arise','Risk tools: probability/severity matrix, stakeholder mapping, benchmarking, pilots','Risk treatment options: <b>avoid, reduce, transfer, accept</b>','Human oversight by design; metrics and thresholds; stakeholder feedback']],
+  ['Data for training and testing',['Lawful rights, quality, quantity, integrity, fit for purpose','<b>Provenance</b>: origin and history of data, including sources and collection context (assess ownership and usage rights separately)','<b>Lineage</b>: how data moved and changed','Tests: unit, integration, validation, performance, security, bias, interpretability','Document the training and testing process']],
+  ['Release, monitor, maintain',['Release readiness: documentation, validation, risk approval, monitoring','<b>Model cards</b> where appropriate; <b>conformity assessments</b> where legally required','Periodic audits, <b>red teaming</b>, threat modelling, security testing','<b>Manage and document incidents</b>, issues and risks; investigate root causes with relevant stakeholders','Maintain required documentation and provide information to regulators, deployers or the public, as applicable']],
+  ['AI lifecycle: 7-stage study model',['1 Plan and design','2 Collect and process data','3 Develop and train the model','4 Verify and validate','5 Deploy','6 Operate and monitor','7 Retire','Adapted from the OECD. Iterative, not strictly sequential']]
+ ],
+ tables:[{t:'What goes wrong after release',h:['Problem','Meaning'],r:[['Data drift','Changes in the statistical distribution of input data over time'],['Concept drift','The relationship between inputs and the target outcome changes over time'],['Brittleness','Susceptible to failure in unfamiliar conditions or after small input changes'],['Poor robustness','Reduced ability to perform acceptably under perturbations, unexpected conditions or adversarial inputs']]}],
+ traps:['Identify the lifecycle stage in the scenario; apply preventive controls early and keep governing throughout','Bias testing applies to the data and to the model','III.C (8 to 10) is the highest-weighted competency in Domain III'],
+ stk:[['ARTA','risk treatment options'],['Where from vs where to','provenance vs lineage'],['Inputs vs relationship','data vs concept drift']]
+},
+{id:'d4',k:'IV',name:'Governing deployment and use',q:'21 to 25 questions',c:'var(--d4)',dark:false,
+ st:['IV.A Decision to deploy (6 to 8)','IV.B Assess the system (5 to 7)','IV.C Govern deployment and use (9 to 11)'],
+ boxes:[
+  ['Deployment decisions',['Business objectives, performance needs, data availability, ethics, <b>workforce readiness</b>','Classic vs generative; proprietary vs open source; small vs large; language vs multimodal','Cloud, on premises or edge']],
+  ['Assess the system',['Impact assessment before deployment','Key contractual considerations, by use case and risk: use of your data for training, IP and indemnity, audit rights, incident and change notice, sub-processors, exit and deletion','Developing, substantially modifying or becoming the provider of a system brings extra obligations and potential liability']],
+  ['Govern use',['Policies for data, risk, issues, user training','Monitoring, retraining, periodic assessment','Incidents and post-market monitoring','Secondary uses and downstream harms; external communication plan','Controls to <b>deactivate or localise</b> systems when required by regulation, unacceptable risk or performance issues']],
+  ['Agentic AI controls',['Least-privilege permissions','Human approval for high-impact actions','Risk-appropriate logging and traceability of tool calls, decisions and consequential actions, within privacy and retention rules','Tested intervention, suspension and access revocation, with clearly assigned responsibility']]
+ ],
+ tables:[{t:'Deployment approaches (they can coexist)',h:['Approach','Purpose','Key governance risks'],r:[['Use as is','Deploy an existing model without adaptation','Vendor dependency, limited visibility, suitability and configuration'],['Fine-tuning','Adapt behaviour with additional training','Memorisation, privacy, bias, IP, unintended behaviour changes'],['RAG (retrieval-augmented generation)','Retrieve external information to support responses','Unauthorised retrieval, data leakage, prompt injection, unreliable sources'],['Agentic','Plan, use tools and take actions','Excessive permissions, unintended actions, inadequate oversight']]}],
+ traps:['Outsourcing the tool does not outsource accountability','Incidents: assess severity, contain harm promptly, preserve evidence, investigate; deactivate or restrict when necessary','IV.C (9 to 11) is the highest-weighted single competency','A new capability on the same model still needs review'],
+ stk:[['Outsource the tool, not your accountability','deployer duty'],['Think governance, understand technology','proportionate answers'],['1 min 39 sec','per question; two halves, no going back']]
+}];
+const sheet=s=>`<section class="sheet" id="${s.id}" style="--c:${s.c}">
+<div class="head${s.dark?' dark':''}"><h2>Domain ${s.k}: ${s.name}</h2><div class="meta"><span>${s.q} · AIGP BoK v2.1</span><span>Last reviewed 1 December 2026</span></div>
+<div class="stations">${s.st.map(t=>`<div class="st">${t}</div>`).join('')}</div></div>
+<div class="body">
+${s.boxes.map(b=>`<div class="box"><h3>${b[0]}</h3><ul>${b[1].map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('')}
+${s.tables.map(T=>`<div class="box full"><h3>${T.t}</h3><div class="tbl"><table><thead><tr>${T.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${T.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`).join('')}
+<div class="box traps"><h3>Exam reminders</h3><ul>${s.traps.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+<div class="box"><h3>Stickers</h3><div class="stk">${s.stk.map(k=>`<span><b>${k[0]}</b> ${k[1]}</span>`).join('')}</div></div>
+</div><div class="cardfoot">© 2026 Funke Omolere · CC BY-NC 4.0, commercial use requires permission · v1.0 · AIGP BoK v2.1 · Reviewed 1 Dec 2026 · Not IAPP-affiliated</div></section>`;
+document.getElementById('sheets').innerHTML=S.map(sheet).join('');
+document.getElementById('jump').innerHTML=S.map(s=>`<a href="#${s.id}" style="--c:${s.c}"><i></i>Domain ${s.k}</a>`).join('');
+}
+</script>
+</body>
+</html>

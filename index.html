@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIGP Reading Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study guide, confident and warm
+   IDEA a metro map: four domain lines carry you from the BoK to exam day
+   PICTURE the route drawn large, stations for each study stage, coloured by domain
+   COLOUR white ground, black ink, line colours red/blue/amber/green; night #0e1116
+   TYPE Figtree 800 display + Figtree text
+   LAYOUT title across the top, map full width beneath; sections as coloured line bands; phone stacks with a vertical line */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f4);--soft:light-dark(#5a6270,#a3acb9);--rule:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f5f6f8,#161b22);--d1:#e6261f;--d2:#0a5cff;--d3:#ffb400;--d4:#00a05a;--stk:light-dark(#fff3b0,#3a3412);--stk2:light-dark(#ffd9d6,#3d1f1d);--stk3:light-dark(#d6e6ff,#17284a);--stk4:light-dark(#d4f2e2,#123324)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--d2);outline-offset:2px;border-radius:4px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav b i{width:14px;height:14px;border-radius:50%;border:4px solid var(--ink)}
+nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--soft);padding:6px 0}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance;max-width:16ch}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+.hero{display:grid;gap:20px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.facts div{padding:10px 12px 4px 0}
+.facts strong{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;white-space:nowrap}
+.facts span{font-size:14px;color:var(--soft)}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Figtree,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.note{font-size:14px;color:var(--soft)}
+.ver{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border-left:6px solid var(--d3);padding:14px 16px;border-radius:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg);border:2px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.dom{display:grid;gap:10px}
+.dom .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:14px;align-items:center}
+.dom .bar{height:22px;border-radius:11px;position:relative;background:var(--rule)}
+.dom .bar i{position:absolute;top:0;bottom:0;border-radius:11px}
+.dom .n{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dom .lab{font-weight:600;display:flex;gap:10px;align-items:center}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;border:5px solid}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-left:6px solid var(--ink);margin-left:9px}
+.steps li{position:relative;padding:0 0 18px 26px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:-21px;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps b{display:block}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:600}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.line{border-top:8px solid var(--c);padding-top:14px}
+.line .q{font-size:14px;color:var(--soft);margin:-4px 0 10px}
+.line ul{margin:0 0 12px;padding-left:20px}
+.line li{margin-bottom:4px}
+.line .ask{background:var(--panel);border-radius:6px;padding:10px 12px;font-size:15px}
+.line .ask b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.plan li{position:relative;padding:34px 14px 8px 0;border-top:8px solid var(--c)}
+.plan li::before{content:"";position:absolute;top:-17px;left:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:6px solid var(--ink)}
+.plan b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.plan strong{display:block;font-size:17px;line-height:1.25;margin-bottom:4px}
+.plan span{font-size:15px}
+.stickers{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:16px}
+.stick{background:var(--s);padding:16px 16px 14px;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 14px -8px rgba(0,0,0,.35);transform:rotate(var(--r))}
+.stick strong{display:block;font-size:22px;font-weight:800;line-height:1.1;margin-bottom:6px}
+.stick span{font-size:15px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.vid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.vid a{font-weight:600}
+.vid small{display:block;color:var(--soft);font-size:14px}
+.tag{font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px;color:var(--bg);background:var(--c);white-space:nowrap;height:max-content;margin-top:2px}
+.tag.d3{color:#111}
+.scen{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.scen li{background:var(--panel);border-radius:8px;padding:16px}
+.scen strong{display:block;font-size:17px;margin-bottom:6px}
+.scen span{font-size:15px}
+pre{background:var(--panel);border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.5;white-space:pre-wrap;margin:0}
+.copy{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Figtree,system-ui,sans-serif;cursor:pointer;margin-bottom:10px}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.dos ul{padding-left:20px;margin:0}
+.dos li{margin-bottom:6px}
+footer{border-top:8px solid var(--ink)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;font-size:15px}
+footer p{color:var(--soft)}
+@media(max-width:1100px){#life{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:34px}}
+@media(max-width:900px){#failgrid{grid-template-columns:minmax(0,1fr)!important}#life{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){#life{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:900px){.hero .top,.two,.lines,.vids,.dos,footer .wrap{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.scen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none}nav b{flex:none;margin-right:8px}nav a{font-size:14px;flex:none;white-space:nowrap}.dom .row{grid-template-columns:minmax(0,1fr) auto}.dom .bar{grid-column:1/-1;order:3}.plan{grid-template-columns:minmax(0,1fr)}.facts strong{font-size:26px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;color:var(--soft);font-weight:600;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.train{animation:ride 9s linear infinite}}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><i></i>AIGP Reading Map</b><a href="#fail">Pitfalls</a><a href="#booking">When to book</a><a href="#domains">Domains</a><a href="#read">Read</a><a href="#plan">8-week plan</a><a href="#stickers">Stickers</a><a href="cheat-sheets.html">Cheat sheets</a><a href="#current">What's new</a><a href="#resources">Resources</a><a href="#claude">Claude</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div class="top">
+    <div>
+      <h1>Your route to passing the AIGP</h1>
+      <p class="lead">A free study map for the International Association of Privacy Professionals (IAPP) Artificial Intelligence Governance Professional (AIGP) exam, on Body of Knowledge (BoK) v2.1. What to read, what to learn, and how to use Claude as your study partner.</p>
+      <div class="btns"><a class="btn" href="#plan">Start the 8-week plan</a><a class="btn alt" href="cheat-sheets.html">Printable cheat sheets</a><a class="btn alt" href="full-reading-map.html">Full reading map</a></div>
+    </div>
+    <div class="facts">
+      <div><strong>100</strong><span>questions</span></div>
+      <div><strong>165 min</strong><span>in two halves, plus optional 15-min break</span></div>
+      <div><strong>4</strong><span>domains</span></div>
+    </div>
+  </div>
+  <div class="fig" id="map" role="img" aria-label="Metro-style route map: start with the Body of Knowledge, ride the four domain lines, then practice exam and exam day"><svg id="mapsvg"></svg></div>
+  <div class="ver" style="border-left-color:var(--d2)"><div><b>A personal note:</b> I put this together from my own research and study notes while preparing for (and passing) the AIGP in November 2026. Coming from cyber GRC, I used Claude to explore concepts, challenge my understanding and practise applying it. This is what helped me, not official IAPP guidance. Use it alongside the Body of Knowledge, candidate handbook and primary sources, and always check the latest dates and rules. Funke</div></div>
+  <div class="ver"><div><b>Planning for 2027?</b> IAPP periodically updates the Body of Knowledge and announces changes at least 90 days ahead. Check the <a href="https://iapp.org/certify/aigp">IAPP AIGP page</a> for announcements and read <a href="#booking">when to book</a>.</div></div>
+</div></header>
+
+<section class="band" id="domains" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Domains III and IV are about half the exam</h2>
+  <p class="lead">Question ranges from BoK v2.1. Domains III and IV together account for roughly half the questions, so prioritise how governance principles, legal requirements and risk management apply across the AI lifecycle. Domain II still matters.</p>
+  <div class="dom" id="dom"></div>
+</div></section>
+
+<section class="band" id="fail"><div class="wrap">
+  <h2>Three common preparation pitfalls to avoid</h2>
+  <div class="lines" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="failgrid">
+    <div class="line" style="--c:var(--d1)"><h3>Weak on Domain I</h3><p>It isn't the heaviest domain, but its terms run through every other one. Miss "inference", "fine-tuning" or "drift" and you lose points in II, III and IV too.</p><div class="ask"><b>Fix</b>Learn the key terminology in the current BoK until you can define each term and give an example. Use IAPP's free Key Terms for AI Governance.</div></div>
+    <div class="line" style="--c:var(--d3)"><h3>Shaky on the AI lifecycle</h3><p>Know the stages and what happens inside each. Many questions hinge on "at which stage should this happen?" Some activities, like risk management and documentation, run throughout.</p><div class="ask"><b>Fix</b>Write the seven stages from memory, then reverse them. Add two sub-activities under each.</div></div>
+    <div class="line" style="--c:var(--d2)"><h3>No exam strategy</h3><p>IAPP questions are as much a reading test as a subject test. Professional experience can shape how you read a scenario, so answer the question asked, not how your organisation does it.</p><div class="ask"><b>Fix</b>Read the last line first, spot the role and the stage, and pick the best governance answer, not just a true one. Watch the free IAPP Exam Secrets class below.</div></div>
+  </div>
+  <h3 style="margin-top:30px">The AI system lifecycle: a seven-stage study model</h3>
+  <p class="note">This adapts commonly recognised lifecycle activities, including the OECD's, into seven stages for revision. The stages are iterative, not strictly sequential: impact assessment, risk management, documentation, human oversight and stakeholder engagement run throughout.</p>
+  <ol class="plan" id="life" style="grid-template-columns:repeat(7,minmax(0,1fr))"></ol>
+</div></section>
+
+<section class="band" id="current" style="background:var(--panel)"><div class="wrap">
+  <h2>What has changed since BoK v2.1 was written</h2>
+  <p class="lead">Checked 1 December 2026. The exam follows BoK v2.1, approved in September 2025, before these changes. Don't assume recent legal changes appear in exam questions: learn the concepts and know both positions.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Topic</th><th>Now</th><th>Watch out for</th></tr></thead><tbody>
+    <tr><td data-l="Topic">EU AI Act, amended by the Digital Omnibus on AI (2026)</td><td data-l="Now">High-risk rules under Article 6(2) and Annex III apply from <b style="white-space:nowrap">2 December 2027</b>; for AI systems classified as high risk under Article 6(1) and Annex I from <b style="white-space:nowrap">2 August 2028</b>. Article 50 transparency duties apply from <b style="white-space:nowrap">2 August 2026</b>; generative AI systems already on the market before then have until <b style="white-space:nowrap">2 December 2026</b> for machine-readable marking. Two new Article 5 prohibitions (AI-generated non-consensual intimate material and child sexual abuse material) apply from <b style="white-space:nowrap">2 December 2026</b>. Article 4 revised: providers and deployers still take AI literacy measures, with no specific level required.</td><td data-l="Watch out">Older notes say high-risk rules applied from 2 August 2026. That date was moved.</td></tr>
+    <tr><td data-l="Topic">NIST AI RMF</td><td data-l="Now">AI RMF 1.0 (NIST AI 100-1) is still the current version. A revision is in progress, with no new version published. The Generative AI Profile (NIST AI 600-1) is final.</td><td data-l="Watch out">Anything claiming an "AI RMF 2.0" or "1.1" is not an official release.</td></tr>
+    <tr><td data-l="Topic">AIGP Body of Knowledge</td><td data-l="Now">v2.1, in force since 2 February 2026.</td><td data-l="Watch out">v1.0 (seven domains) and v2.0.1 are retired. Changes are announced at least 90 days ahead.</td></tr>
+  </tbody></table></div>
+  <p class="note" style="margin-top:12px">Always check the consolidated EU AI Act text on <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">EUR-Lex</a> and the <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF page</a> before relying on a date.</p>
+</div></section>
+
+<section class="band" id="booking"><div class="wrap two">
+  <div>
+    <h2>When to book your exam</h2>
+    <p class="lead">As of 1 December 2026, the AIGP exam follows BoK v2.1, effective 2 February 2026. IAPP announces any Body of Knowledge or exam change at least 90 days ahead on its website, and none had been announced, so there is no need to rush.</p>
+    <ul>
+      <li><b>Book when you feel ready.</b> Readiness matters more than any possible syllabus update.</li>
+      <li><b>Plan around holidays.</b> Availability may be limited, so book ahead.</li>
+      <li><b>Testing online?</b> Complete Pearson VUE's system check before exam day.</li>
+      <li><b>Sitting in 2027?</b> Check the <a href="https://iapp.org/certify/aigp">IAPP AIGP page</a> for announcements.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Know the policies</h2>
+    <ul>
+      <li><b>Rescheduling:</b> up to 48 hours before a test-centre appointment; for OnVUE remote testing, up to 15 minutes past the scheduled time.</li>
+      <li><b>Retakes:</b> you cannot schedule a retake sooner than seven days after your previous attempt, and a retake means buying a new exam. Check current prices in the IAPP store.</li>
+      <li><b>Study time:</b> IAPP recommends at least 30 hours. The plan here is 40 to 56.</li>
+    </ul>
+    <p class="note">From the IAPP Candidate Handbook v5.3.2, effective 1 June 2026. Policies can change, so check the current version.</p>
+  </div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap two">
+  <div>
+    <h2>Start in 15 minutes</h2>
+    <ol class="steps">
+      <li><b>Get the blueprint</b>Download BoK v2.1 free from the <a href="https://iapp.org/certify/aigp">IAPP AIGP page</a>.</li>
+      <li><b>Make a Claude Project</b>Call it "AIGP prep". Upload the BoK as your syllabus, plus the primary sources you are studying, so answers stay grounded.</li>
+      <li><b>Rate yourself</b>Score every competency 1 to 5. Your lowest scores set your study order.</li>
+      <li><b>Take a diagnostic</b>Ask Claude for 20 mixed questions, answers at the end.</li>
+      <li><b>Pick a target date</b>Book when you feel ready, with a buffer.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Exam day</h2>
+    <p>100 questions in 165 minutes, split into two equal halves of 50 questions (about 82 minutes each, as a pacing target), with an optional 15-minute break between. That is about 1 minute 39 seconds a question. <b>Once you submit the first half, you cannot go back to it</b>, even if you skip the break.</p>
+    <ul>
+      <li>Identify exactly what each question is asking. Reading the last line first helps.</li>
+      <li>Note the AI actor (provider, deployer, user) and the lifecycle stage.</li>
+      <li>Weigh the governance context, responsibilities and legal requirements.</li>
+      <li>Flag hard questions and <b>review them before submitting each half</b>.</li>
+      <li>Pick the best answer for the scenario, not how your organisation does it.</li>
+      <li>Check ID and testing rules in the candidate handbook beforehand.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Core revision checklist</h2>
+  <p class="lead">Core topics per domain, with a prompt to test yourself. Not everything you need: use the BoK for the full list.</p>
+  <div class="lines" id="lines"></div>
+</div></section>
+
+<section class="band" id="read"><div class="wrap">
+  <h2>Read the sources, in this order</h2>
+  <p class="lead">IAPP's own materials come first. The remaining resources support the laws, standards, frameworks and competencies in the exam blueprint. Marked free or paid.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Read</th><th>Why</th><th>BoK</th></tr></thead><tbody id="reads"></tbody></table></div>
+</div></section>
+
+<section class="band" id="plan" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Eight weeks, five to seven hours a week</h2>
+  <p class="lead">40 to 56 hours in total; IAPP recommends at least 30. A suggested allocation, not an official IAPP schedule. Re-score yourself at weeks 5 and 8.</p>
+  <ol class="plan" id="weeks"></ol>
+</div></section>
+
+<section class="band" id="stickers" style="background:var(--panel)"><div class="wrap">
+  <h2>Stick these on your wall</h2>
+  <p class="lead">Memory aids made for this map, not official IAPP terms.</p>
+  <div class="stickers" id="stk"></div>
+</div></section>
+
+<section class="band" id="resources"><div class="wrap two">
+  <div>
+    <h2>Additional study resources</h2>
+    <div class="ver" style="border-left-color:var(--d1);margin-bottom:14px"><div><b>My personal recommendation: <a href="https://www.drdavidprivacy.com/course/iapp-exam-secrets">IAPP Exam Secrets</a></b> by Dr. Kyle David. I watched this during my own preparation. It focuses on exam strategy: interpreting question wording, spotting distractors and handling questions where more than one answer looks right. Use it alongside your technical and regulatory study. <span class="note">Free, registration required.</span></div></div>
+    <div class="vid"><span class="tag" style="--c:var(--ink)">All</span><div><a href="cheat-sheets.html">My AIGP cheat sheets</a><small>Four printable A4 cards, one per domain, for your final week</small></div></div>
+    <div class="vid"><span class="tag" style="--c:var(--ink)">All</span><div><a href="https://iapp.org/certify/aigp">IAPP AIGP practice exam</a><small>Paid · find gaps and get used to the question format</small></div></div>
+    <div class="vid"><span class="tag" style="--c:var(--ink)">I</span><div><a href="https://iapp.org/resources/article/key-terms-for-ai-governance">IAPP Key Terms for AI Governance</a><small>Free · essential terminology and concepts</small></div></div>
+    <div class="vid"><span class="tag" style="--c:var(--ink)">II</span><div><a href="https://artificialintelligenceact.eu/ai-act-explorer/">EU AI Act Explorer</a><small>Free · navigate the regulation; verify legal points against EUR-Lex</small></div></div>
+    <p class="note" style="margin-top:10px">Use these alongside the applicable IAPP Body of Knowledge and official primary sources.</p>
+  </div>
+  <div>
+    <h2>Staying current</h2>
+    <p class="lead">AI governance moves fast. Follow official sources, and always check a resource's date and version before you rely on it.</p>
+    <div class="tbl"><table class="stack"><thead><tr><th>Source</th><th>What to follow</th></tr></thead><tbody>
+      <tr><td data-l="Source"><a href="https://iapp.org/ai-governance">IAPP AI Governance Center</a></td><td data-l="Follow">Regulatory developments, articles, research</td></tr>
+      <tr><td data-l="Source"><a href="https://digital-strategy.ec.europa.eu/en/policies/ai-office">European Commission AI Office</a></td><td data-l="Follow">EU AI Act implementation and guidance</td></tr>
+      <tr><td data-l="Source"><a href="https://airc.nist.gov">NIST AI Resource Center</a></td><td data-l="Follow">AI RMF guidance and technical resources</td></tr>
+      <tr><td data-l="Source"><a href="https://oecd.ai">OECD.AI Policy Observatory</a></td><td data-l="Follow">Global AI policy, principles, emerging risks</td></tr>
+      <tr><td data-l="Source"><a href="https://www.iso.org">ISO</a></td><td data-l="Follow">AI governance and management system standards</td></tr>
+      <tr><td data-l="Source"><a href="https://ico.org.uk">UK ICO</a> (Information Commissioner's Office)</td><td data-l="Follow">UK guidance on AI and data protection</td></tr>
+    </tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Beyond the exam: decisions you will be asked to defend</h2>
+  <p class="lead">For each: what changed, what you would check, who owns the control after launch, and what would make you say no.</p>
+  <ol class="scen" id="scen"></ol>
+</div></section>
+
+<section class="band" id="claude"><div class="wrap">
+  <h2>Use Claude as a coach, not a source</h2>
+  <div class="dos">
+    <div><h3>Do</h3><ul><li>Ask for the best answer, and why each wrong option is wrong.</li><li>Paste in the primary text and ask Claude to work from it.</li><li>Explain a concept back and ask what you missed.</li><li>Install the free AIGP Study Coach skill for quizzes, drills and mock exams: <a href="downloads/aigp-study-coach.zip">download the skill (.zip)</a>, keep it zipped, turn on Code execution and file creation in Claude (Settings &gt; Capabilities), then go to Customize &gt; Skills and upload it. It is an independent study aid, not an IAPP product.</li></ul></div>
+    <div><h3>Don't</h3><ul><li>Trust article numbers, fines or dates without checking EUR-Lex or the regulator.</li><li>Treat Claude's questions as a stand-in for the official IAPP practice exam.</li><li>Study from notes written for an older BoK without checking them.</li><li>Upload confidential workplace information, personal data, restricted exam content, or copyrighted material you don't have permission to share.</li><li>Forget to review your AI tool's privacy and data settings. Use publicly available or properly licensed study materials.</li></ul></div>
+  </div>
+  <h3 style="margin-top:24px">Master study prompt</h3>
+  <button class="copy" id="cp" type="button">Copy prompt</button>
+  <pre id="prompt">Act as my AI Governance Professional (AIGP) study coach.
+Use the IAPP AIGP Body of Knowledge v2.1 as the syllabus, and the primary source documents I provide as the factual basis for your explanations.
+Today we are working on [domain or competency].
+
+For each topic:
+1. Identify the relevant domain, competency and performance indicator.
+2. Explain the concept in plain language, with a practical organisational example.
+3. Explain the governance risks, responsibilities and controls.
+4. Ask me an original scenario question with four options, and wait for my answer.
+5. Explain why each option is right or wrong, and name any gaps in my understanding.
+6. Reference the source, article, clause or framework section where available.
+
+Clearly separate legal requirements from recommended practice and your own interpretation.
+If a source is missing, outdated or cannot be verified, say so rather than inventing a reference.
+Do not reproduce or claim access to real IAPP exam questions.</pre>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div>
+    <h3>Made by Funke Omolere</h3>
+    <p>CISM, CRISC, CIPM, AIGP, ISO/IEC 42001 Lead Auditor. Senior Technology Compliance Product Owner and GRC Lead, London. Version 1.0 · AIGP BoK v2.1 · Last reviewed 1 December 2026.</p>
+  </div>
+  <div>
+    <p>© 2026 Funke Omolere. Original educational content licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Free for personal learning, noncommercial sharing and adaptation with appropriate attribution. Commercial use requires permission. Independent educational resource. Not affiliated with or endorsed by IAPP.</p><p>Contains no real examination questions. Not legal advice. The IAPP Body of Knowledge is the authoritative source. Website code: <a href="https://github.com/funkeomolere/aigp-claude-reading-map/blob/main/LICENSE">MIT licence</a>. Content licence and exclusions: <a href="https://github.com/funkeomolere/aigp-claude-reading-map/blob/main/LICENSE-CONTENT.md">LICENSE-CONTENT</a>.</p>
+  </div>
+</div></footer>
+
+<script>
+{
+const D=[
+ {k:'I',name:'Foundations of AI governance',min:16,max:20,c:'var(--d1)',learn:['Why traditional IT governance must be extended for AI: opacity, autonomy, scale, often probabilistic outputs','Common responsible AI principles (the BoK gives six groupings as examples)','Developer, provider, deployer and user','Roles, RACI (who is Responsible, Accountable, Consulted, Informed), cross-functional working, training, ethics by design','Updating existing privacy, security, data and IP policies for AI'],ask:'Explain provider vs deployer with a bank and a retailer example, then quiz me on 5 scenarios.'},
+ {k:'II',name:'Laws, standards and frameworks',min:19,max:23,c:'var(--d2)',learn:['Privacy law applied to AI: lawful basis, purpose limitation, DPIA (data protection impact assessment), data subject rights, transfers, breach notification, records','GDPR Article 22: decisions based solely on automated processing with legal or similarly significant effects, subject to exceptions and safeguards','Global privacy laws beyond GDPR and US federal and state laws that apply to AI','EU AI Act: risk categories (often taught as a four-tier model), Annex III, duties of providers and deployers of high-risk AI, general-purpose AI (GPAI) model provider obligations, penalties','OECD principles and NIST AI RMF: Govern, Map, Measure, Manage','ISO/IEC 22989, 42001 and 42005'],ask:'Table EU AI Act obligations by role with the article for each. Flag anything I should check on EUR-Lex.'},
+ {k:'III',name:'Governing AI development',min:21,max:25,c:'var(--d3)',learn:['Impact assessment at design, updated at each change','Human oversight by design; performance metrics and thresholds; benchmarking; stakeholder feedback','Risk treatment options: avoid, reduce, transfer, accept','Data provenance vs lineage; documenting training and testing; test types including bias and interpretability','Release readiness, drift, red teaming, post-market monitoring'],ask:'Walk me through an impact assessment for a CV-screening model as an auditor would review it.'},
+ {k:'IV',name:'Governing deployment and use',min:21,max:25,c:'var(--d4)',learn:['Use case context: objectives, performance, data, ethics, workforce readiness','Classic vs generative, open vs proprietary, small vs large','Retrieval-augmented generation (RAG), fine-tuning and agentic approaches, which can coexist in one system, and their risks','Impact assessment before deployment; key contractual considerations with vendors; extra obligations if you develop, substantially modify or become the provider of a system','User training, monitoring, external communication plans, secondary uses, deactivation and localisation'],ask:'List the key contractual considerations for buying a generative AI tool and the risk each addresses.'}
+];
+const STOPS=[{t:'Start',s:'BoK v2.1',c:'var(--ink)'},{t:'Domain I',s:'Foundations',c:D[0].c},{t:'Domain II',s:'Laws and frameworks',c:D[1].c},{t:'Domain III',s:'Development',c:D[2].c},{t:'Domain IV',s:'Deployment',c:D[3].c},{t:'Practice exam',s:'Week 8',c:'var(--ink)'},{t:'Exam day',s:'100 questions, two halves',c:'var(--ink)'}];
+const READS=[['AIGP Body of Knowledge v2.1 (free)','https://iapp.org/certify/aigp','The blueprint: every competency and question range','All'],['IAPP Candidate Handbook (free)','https://iapp.org/certify/aigp-candidate-handbook','Rules, scoring, ID, retakes','Logistics'],['IAPP AIGP Study Guide (free)','https://pages.iapp.org/rs/138-EZM-042/images/AIGP%20FSG.pdf','IAPP\'s own preparation guide and BoK outline','All'],['IAPP Key Terms for AI Governance (free)','https://iapp.org/resources/article/key-terms-for-ai-governance','The terminology the exam uses','I'],['IAPP official AIGP textbook and training (paid)','https://iapp.org/certify/aigp','Designed to support exam preparation','All'],['EU AI Act, Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI)','https://eur-lex.europa.eu/eli/reg/2024/1689/oj','Use the consolidated text. Key articles: 3 definitions and roles, 4 AI literacy, 5 prohibited practices, 6 high-risk classification, 9 to 15 high-risk requirements, 16 provider duties, 25 value chain, 26 deployer duties, 27 FRIA (fundamental rights impact assessment), 43 conformity assessment, 50 transparency, 51 to 55 GPAI, 72 to 73 post-market monitoring and serious incidents, 99 to 101 penalties, 113 application dates','II.C, III, IV'],['EU AI Act Explorer','https://artificialintelligenceact.eu/ai-act-explorer/','Fast, searchable text of the Act, plus a timeline and summary','II.C'],['NIST AI RMF (Risk Management Framework) 1.0, Playbook and Generative AI Profile (AI 600-1)','https://www.nist.gov/itl/ai-risk-management-framework','Govern, Map, Measure, Manage. 1.0 is still current; a revision is in progress','II.D, III'],['OECD AI Principles (2019, updated 2024)','https://oecd.ai/en/ai-principles','Values-based principles and recommendations','I.A, II.D'],['ISO/IEC 22989, 42001, 42005 (generally paid)','','Terms, AI management system, impact assessment','II.D, III.A'],['GDPR Articles 5, 6, 9, 22, 35','https://eur-lex.europa.eu/eli/reg/2016/679/oj','Principles, lawful basis, special data, automated decisions, DPIA','II.A'],['IAPP AIGP practice exam (paid)','https://iapp.org/certify/aigp','Timing and question style','All']];
+const WEEKS=[['1','Domain I: AI governance foundations','Diagnostic quiz; rate every BoK line',D[0].c],['2','Domain II: existing laws and privacy','GDPR-to-AI scenario quiz',D[1].c],['3','Domain II: AI-specific laws, standards and frameworks','EU AI Act role table; framework crosswalk',D[1].c],['4','Domain III: design, data and development','Impact assessment walkthrough',D[2].c],['5','Domain III: testing, release and monitoring','Drift and incident drills; re-score',D[2].c],['6','Domain IV: deployment decisions, impact assessments, vendors','Contractual considerations exercise',D[3].c],['7','Domain IV: ongoing use, monitoring, incidents, retirement','Deactivation and incident scenarios',D[3].c],['8','Practice exam and targeted revision','Re-quiz only your lowest lines','var(--ink)']];
+const STK=[['GMMM','NIST AI RMF: Govern, Map, Measure, Manage. Govern wraps the other three','var(--stk3)'],['P-H-L-M','EU AI Act risk shorthand, worst first: Prohibited, High, Limited (transparency), Minimal','var(--stk2)'],['FS-PT-AH','Common principle groupings: Fairness, Safety, Privacy, Transparency, Accountability, Human-centricity','var(--stk)'],['D-P-D-U','Developer builds, Provider supplies, Deployer operates, User interacts','var(--stk4)'],['ARTA','Risk treatment options: Avoid, Reduce, Transfer, Accept (not a fixed order)','var(--stk)'],['22 / 42 / 05','ISO/IEC 22989 words, 42001 management system, 42005 impact assessment','var(--stk3)'],['Inputs changed vs relationship changed','Data drift: input data shifts. Concept drift: the link between inputs and outcome shifts','var(--stk2)'],['Where from vs where to','Provenance (origin, history, sources, collection context) vs lineage (how data moved and changed)','var(--stk4)'],['Outsource the tool, not your accountability','A deployer stays accountable even when a vendor built it','var(--stk)'],['Context, risk, proportion','Understand the context, assess the risk, act proportionately','var(--stk4)'],['Think governance, understand technology','Pick the proportionate governance answer','var(--stk2)'],['1:39','Minutes per question: 100 in 165. Two halves; no going back','var(--stk3)']];
+const SCEN=[['Read becomes write','An agent approved to read customer records will now update them. Same model. The team calls it minor and wants to ship Friday.'],['New data source','A support chatbot built on manuals will now search past customer tickets through RAG.'],['Vendor model swap','Your vendor moves to a new underlying model next month. Your contract says nothing about it.'],['Internal goes external','An HR screening tool used for internal transfers will now screen external applicants in the EU. Does its intended purpose, risk classification, obligations or your role change? What assessments, controls and approvals do you need first?'],['Drift alert','A credit model\'s approval rate for one postcode group fell 15% in three months. Nobody changed the model.'],['Shadow AI','Staff paste customer emails into a free public chatbot to draft replies. Ban, approve or replace?']];
+const LIFE=[['Plan and design','Business case, objectives, impact assessment, requirements',D[0].c],['Collect and process data','Cleaning, pre-processing, transformation, privacy-enhancing tech, bias audit of data, provenance',D[1].c],['Develop and train the model','Model selection, training, fine-tuning, feature engineering, documentation',D[2].c],['Verify and validate','Performance, bias, security and interpretability testing, red teaming',D[2].c],['Deploy','Release readiness, documentation, risk approval, model card and conformity where required, user training, pilot',D[3].c],['Operate and monitor','Drift monitoring, incidents, retraining, audits, user feedback',D[3].c],['Retire','Decommission, data retention or deletion, notify users, archive records','var(--ink)']];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const $=id=>document.getElementById(id);
+$('dom').innerHTML=D.map(d=>`<div class="row"><div class="lab"><span class="dot" style="border-color:${d.c}"></span>${d.k}. ${esc(d.name)}</div><div class="bar"><i style="background:${d.c};left:${d.min/25*100}%;right:${100-d.max/25*100}%"></i><i style="background:${d.c};opacity:.25;left:0;right:${100-d.min/25*100}%"></i></div><div class="n">${d.min}–${d.max}</div></div>`).join('');
+$('lines').innerHTML=D.map(d=>`<div class="line" style="--c:${d.c}"><h3>Domain ${d.k}: ${esc(d.name)}</h3><div class="q">${d.min} to ${d.max} questions</div><ul>${d.learn.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="ask"><b>Ask Claude</b>${esc(d.ask)}</div></div>`).join('');
+$('reads').innerHTML=READS.map(r=>`<tr><td data-l="Read">${r[1]?`<a href="${r[1]}">${esc(r[0])}</a>`:esc(r[0])}</td><td data-l="Why">${esc(r[2])}</td><td data-l="BoK" style="white-space:nowrap">${esc(r[3])}</td></tr>`).join('');
+$('weeks').innerHTML=WEEKS.map(w=>`<li style="--c:${w[3]}"><b>Week ${w[0]}</b><strong>${esc(w[1])}</strong><span>${esc(w[2])}</span></li>`).join('');
+$('stk').innerHTML=STK.map((s,i)=>`<div class="stick" style="--s:${s[2]};--r:${[-1.5,1,-.5,1.5,-1][i%5]}deg"><strong>${esc(s[0])}</strong><span>${esc(s[1])}</span></div>`).join('');
+$('life').innerHTML=LIFE.map((l,i)=>`<li style="--c:${l[2]}"><b>Stage ${i+1}</b><strong>${esc(l[0])}</strong><span>${esc(l[1])}</span></li>`).join('');
+$('scen').innerHTML=SCEN.map(s=>`<li><strong>${esc(s[0])}</strong><span>${esc(s[1])}</span></li>`).join('');
+const svg=$('mapsvg');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const n=STOPS.length;let pts=[];let out='';
+  if(W>=620){
+    const mx=50,top=H*0.36,bot=H*0.66,step=(W-mx*2)/(n-1);
+    pts=STOPS.map((s,i)=>({x:mx+i*step,y:(i%2?bot:top)}));
+    for(let i=0;i<n-1;i++){const a=pts[i],b=pts[i+1],mid=(a.x+b.x)/2,d=Math.abs(b.y-a.y)/2;
+      out+=`<path d="M${a.x} ${a.y} L${mid-d} ${a.y} L${mid+d} ${b.y} L${b.x} ${b.y}" fill="none" stroke="${STOPS[i+1].c}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;}
+    pts.forEach((p,i)=>{const s=STOPS[i],up=i%2===0,big=i===0||i===n-1;
+      out+=`<circle cx="${p.x}" cy="${p.y}" r="${big?16:12}" fill="var(--bg)" stroke="var(--ink)" stroke-width="${big?7:6}"/>`;
+      const ty=up?p.y-34:p.y+44,anchor=i===0?'start':i===n-1?'end':'middle',tx=i===0?p.x-14:i===n-1?p.x+14:p.x;
+      out+=`<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="17" font-weight="800" fill="var(--ink)">${esc(s.t)}</text><text x="${tx}" y="${ty+20}" text-anchor="${anchor}" font-size="14" fill="var(--soft)">${esc(s.s)}</text>`;});
+  }else{
+    const x=34,my=30,step=(H-my*2)/(n-1);
+    pts=STOPS.map((s,i)=>({x:x,y:my+i*step}));
+    for(let i=0;i<n-1;i++){out+=`<line x1="${x}" y1="${pts[i].y}" x2="${x}" y2="${pts[i+1].y}" stroke="${STOPS[i+1].c}" stroke-width="12" stroke-linecap="round"/>`;}
+    pts.forEach((p,i)=>{const s=STOPS[i];out+=`<circle cx="${p.x}" cy="${p.y}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/><text x="${x+26}" y="${p.y+1}" font-size="16" font-weight="800" fill="var(--ink)">${esc(s.t)}</text><text x="${x+26}" y="${p.y+19}" font-size="14" fill="var(--soft)">${esc(s.s)}</text>`;});
+  }
+  const route='M'+pts.map(p=>p.x+' '+p.y).join(' L');
+  out+=`<circle class="train" r="6" fill="var(--ink)" style="offset-path:path('${route}')"/>`;
+  svg.innerHTML=out;
+};
+const box=$('map');
+const setH=()=>{box.style.minHeight=(box.clientWidth<620?'440px':'300px')};
+setH();draw();
+const ro=new ResizeObserver(()=>{setH();draw()});ro.observe(box);
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('cp').textContent='Copied'}catch(e){$('cp').textContent='Select and copy the text below'}});
+}
+</script>
+</body>
+</html>
