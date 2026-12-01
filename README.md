@@ -103,7 +103,10 @@ Passed AIGP recently? Spotted something out of date? Contributions are welcome. 
 
 ## About
 
-Created by **Funke Omolere** (CISM, CRISC, CIPM, AIGP, ISO/IEC 42001 Lead Auditor), Senior Technology Compliance Product Owner and GRC Lead, London. Version 1.0 · Applicable BoK v2.1 · Last reviewed 1 December 2026.
+Created by **Funke Omolere**  
+Cybersecurity, Governance, Risk and Compliance Professional  
+AIGP | CISM | CRISC | CIPM | ISO/IEC 42001 Lead Auditor  
+Version 1.0 · AIGP BoK v2.1 · Last reviewed: 1 December 2026
 
 ## Disclaimer
 
